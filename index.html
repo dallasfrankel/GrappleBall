@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grapple Ball</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0b0d10;
+        font-family: system-ui, -apple-system, sans-serif;
+        cursor: crosshair;
+      }
+      canvas {
+        display: block;
+      }
+      #score {
+        position: fixed;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #eee;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-shadow: 0 2px 10px #000;
+        user-select: none;
+        pointer-events: none;
+      }
+      #score .blue {
+        color: #4f8cff;
+      }
+      #score .orange {
+        color: #ff9a3c;
+      }
+      #flash {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+      }
+      #overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(5, 7, 10, 0.75);
+        color: #dde3ec;
+        cursor: pointer;
+        text-align: center;
+      }
+      #overlay h1 {
+        margin: 0 0 10px;
+        font-size: 42px;
+        letter-spacing: 1px;
+      }
+      #overlay p {
+        margin: 2px;
+        color: #9aa7b8;
+      }
+      #overlay b {
+        color: #e8edf5;
+      }
+      #overlay .go {
+        margin-top: 16px;
+        font-size: 19px;
+        color: #fff;
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.45;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="score"><span class="blue">0</span> &nbsp;–&nbsp; <span class="orange">0</span></div>
+    <div id="flash"></div>
+    <div id="overlay">
+      <h1>Grapple Ball</h1>
+      <p><b>Hold Left Mouse</b> — grapple toward your cursor</p>
+      <p><b>A / D</b> — run on the ground · spin around your grapple to build speed</p>
+      <p><b>Space</b> — jump &nbsp;·&nbsp; <b>Esc</b> — pause</p>
+      <p>Slam into the ball at speed to kick it. You're <b>blue</b> — score in
+        the <b>orange</b> goal on the right and defend the one on the left.</p>
+      <div class="go">Click to play</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
